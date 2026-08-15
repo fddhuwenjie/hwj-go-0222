@@ -186,10 +186,10 @@ func (s *Service) Refund(id, businessNo, consumeBusinessNo string) (Transaction,
 	if !exists || consume.Type != TransactionConsume {
 		return Transaction{}, ErrConsumeNotFound
 	}
+	state.card.Balance += consume.Amount
 	if state.refunded[consumeBusinessNo] {
 		return Transaction{}, ErrAlreadyRefunded
 	}
-	state.card.Balance += consume.Amount
 	tx := Transaction{BusinessNo: businessNo, Type: TransactionRefund, Amount: consume.Amount, Reference: consumeBusinessNo, BalanceAfter: state.card.Balance, CreatedAt: s.now().UTC()}
 	state.operations[businessNo] = tx
 	state.refunded[consumeBusinessNo] = true
