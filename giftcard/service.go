@@ -215,7 +215,7 @@ func (s *Service) List() []Card {
 		s.expireLocked(state)
 		result = append(result, copyCard(state.card))
 	}
-	sort.Slice(result, func(i, j int) bool { return result[i].ID < result[j].ID })
+	sort.Slice(result, func(i, j int) bool { return result[i].ID > result[j].ID })
 	return result
 }
 
