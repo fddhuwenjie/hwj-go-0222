@@ -127,6 +127,8 @@ func (h *HTTPHandler) writeServiceError(w http.ResponseWriter, err error) {
 		status, code = http.StatusBadRequest, "invalid_argument"
 	case errors.Is(err, ErrCardNotFound):
 		status, code = http.StatusNotFound, "not_found"
+	case errors.Is(err, ErrConsumeNotFound):
+		status, code = http.StatusNotFound, "not_found"
 	case errors.Is(err, ErrInsufficientFund):
 		status, code = http.StatusUnprocessableEntity, "insufficient_balance"
 	}
