@@ -76,7 +76,7 @@ func NewService(clock Clock) *Service {
 
 func (s *Service) Create(id string, expiresAt time.Time) (Card, error) {
 	id = strings.TrimSpace(id)
-	if id == "" || expiresAt.Before(s.now()) {
+	if id == "" || !expiresAt.After(s.now()) {
 		return Card{}, ErrInvalidArgument
 	}
 	s.mu.Lock()
